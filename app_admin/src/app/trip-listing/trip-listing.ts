@@ -73,21 +73,39 @@ export class TripListingComponent implements OnInit {
   }
 
   public onSearch(): void {
-    console.log('Recommendation criteria:', this.searchCriteria);
+    console.log('Database filter criteria:', this.searchCriteria);
 
     this.hasSearched = true;
+    this.message = 'Filtering trips from the database...';
+    this.recommendationResults = [];
 
-    this.recommendationResults =
-      this.tripRecommendationService.getRecommendations(
-        this.trips,
-        this.searchCriteria
-      );
+    this.tripDataService.getFilteredTrips(this.searchCriteria)
+      .subscribe({
+        next: (filteredTrips: Trip[]) => {
+          const databaseFilteredTrips = filteredTrips || [];
 
-    this.message = this.recommendationResults.length > 0
-      ? `${this.recommendationResults.length} recommended trip(s) found.`
-      : 'No trips matched the selected recommendation criteria.';
+          console.log('Database-filtered trips:', databaseFilteredTrips);
 
-    this.changeDetector.detectChanges();
+          this.recommendationResults =
+            this.tripRecommendationService.getRecommendations(
+              databaseFilteredTrips,
+              this.searchCriteria
+            );
+
+          this.message = this.recommendationResults.length > 0
+            ? `${this.recommendationResults.length} recommended trip(s) found from database-filtered results.`
+            : 'No trips matched the selected recommendation criteria.';
+
+          this.changeDetector.detectChanges();
+        },
+        error: (error: any) => {
+          console.log('Error filtering trips:', error);
+
+          this.recommendationResults = [];
+          this.message = 'Unable to filter trips from the database.';
+          this.changeDetector.detectChanges();
+        }
+      });
   }
 
   public onClearSearch(): void {

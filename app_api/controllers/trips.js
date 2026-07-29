@@ -1,4 +1,5 @@
 const Trip = require('../models/travlr');
+const { buildTripQuery } = require('../utils/trip-query-builder');
 
 const requiredTripFields = [
     'code',
@@ -19,22 +20,62 @@ const validateTripPayload = (body) => {
     return missingFields;
 };
 
+const normalizeTripCode = (tripCode) => {
+    if (!tripCode) {
+        return '';
+    }
+
+    return tripCode
+        .toString()
+        .trim()
+        .toUpperCase();
+};
+
+const handleTripError = (err, res, defaultMessage) => {
+    console.error(defaultMessage, err);
+
+    if (err.name === 'ValidationError') {
+        const validationMessages = Object.values(err.errors).map((error) => {
+            return error.message;
+        });
+
+        return res.status(400).json({
+            message: 'Trip validation failed.',
+            errors: validationMessages
+        });
+    }
+
+    if (err.code === 11000) {
+        return res.status(409).json({
+            message: 'A trip with this code already exists.'
+        });
+    }
+
+    return res.status(500).json({
+        message: defaultMessage
+    });
+};
+
 const tripsList = async (req, res) => {
     try {
-        const trips = await Trip.find({}).exec();
+        const tripQuery = buildTripQuery(req.query);
+
+        const trips = await Trip.find(tripQuery.filter)
+            .sort(tripQuery.sort)
+            .exec();
 
         return res.status(200).json(trips);
     } catch (err) {
-        console.error('Error retrieving trips:', err);
-
-        return res.status(500).json({
-            message: 'Unable to retrieve trips.'
-        });
+        return handleTripError(
+            err,
+            res,
+            'Unable to retrieve trips.'
+        );
     }
 };
 
 const tripsFindByCode = async (req, res) => {
-    const tripCode = req.params.tripCode;
+    const tripCode = normalizeTripCode(req.params.tripCode);
 
     if (!tripCode) {
         return res.status(400).json({
@@ -53,11 +94,11 @@ const tripsFindByCode = async (req, res) => {
 
         return res.status(200).json(trip);
     } catch (err) {
-        console.error('Error retrieving trip:', err);
-
-        return res.status(500).json({
-            message: 'Unable to retrieve trip.'
-        });
+        return handleTripError(
+            err,
+            res,
+            'Unable to retrieve trip.'
+        );
     }
 };
 
@@ -73,7 +114,7 @@ const tripsAddTrip = async (req, res) => {
 
     try {
         const newTrip = await Trip.create({
-            code: req.body.code,
+            code: normalizeTripCode(req.body.code),
             name: req.body.name,
             length: req.body.length,
             start: req.body.start,
@@ -85,16 +126,16 @@ const tripsAddTrip = async (req, res) => {
 
         return res.status(201).json(newTrip);
     } catch (err) {
-        console.error('Error adding trip:', err);
-
-        return res.status(500).json({
-            message: 'Unable to add trip.'
-        });
+        return handleTripError(
+            err,
+            res,
+            'Unable to add trip.'
+        );
     }
 };
 
 const tripsUpdateTrip = async (req, res) => {
-    const tripCode = req.params.tripCode;
+    const tripCode = normalizeTripCode(req.params.tripCode);
 
     if (!tripCode) {
         return res.status(400).json({
@@ -115,7 +156,7 @@ const tripsUpdateTrip = async (req, res) => {
         const updatedTrip = await Trip.findOneAndUpdate(
             { code: tripCode },
             {
-                code: req.body.code,
+                code: normalizeTripCode(req.body.code),
                 name: req.body.name,
                 length: req.body.length,
                 start: req.body.start,
@@ -138,11 +179,11 @@ const tripsUpdateTrip = async (req, res) => {
 
         return res.status(200).json(updatedTrip);
     } catch (err) {
-        console.error('Error updating trip:', err);
-
-        return res.status(500).json({
-            message: 'Unable to update trip.'
-        });
+        return handleTripError(
+            err,
+            res,
+            'Unable to update trip.'
+        );
     }
 };
 
