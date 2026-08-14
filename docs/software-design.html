@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software Design and Engineering | Joshua Lewis CS 499 ePortfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Software Design and Engineering</h1>
+    <p>Enhancement One | Travlr Getaways MEAN Stack Application</p>
+    <p>Angular Route Protection, Authentication Flow, Reusable Forms, and Backend API Improvements</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Self-Assessment</a>
+    <a href="code-review.html">Code Review</a>
+    <a href="software-design.html">Software Design</a>
+    <a href="algorithms.html">Algorithms</a>
+    <a href="databases.html">Databases</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Artifact Overview</h2>
+      <p>
+        The artifact selected for this enhancement is the Travlr Getaways MEAN stack
+        application, originally created in CS 465 Full Stack Development I. The application
+        uses MongoDB, Express, Angular, and Node.js to manage travel package information
+        through a customer-facing site and an administrative interface.
+      </p>
+
+      <p>
+        For the software design and engineering enhancement, I focused on improving the
+        application architecture, strengthening the authentication flow, reducing duplicated
+        code, protecting administrative routes, and cleaning up backend API behavior.
+      </p>
+    </section>
+
+    <section>
+      <h2>Enhancement Summary</h2>
+
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <h3>Before Enhancement</h3>
+          <ul>
+            <li>Administrative routes could be accessed directly through the browser.</li>
+            <li>Add and edit trip forms contained repeated logic.</li>
+            <li>Authentication behavior needed clearer login/logout handling.</li>
+            <li>Backend API responses and protected route logic needed stronger structure.</li>
+            <li>Frontend and backend responsibilities were less clearly separated.</li>
+          </ul>
+        </article>
+
+        <article class="comparison-card">
+          <h3>After Enhancement</h3>
+          <ul>
+            <li>Angular route guards protect administrative add and edit trip routes.</li>
+            <li>Login redirect behavior supports a smoother user experience.</li>
+            <li>Reusable trip form logic reduces duplication and improves maintainability.</li>
+            <li>JWT middleware protects backend add and update trip endpoints.</li>
+            <li>Backend controllers return cleaner status codes and JSON responses.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Narrative</h2>
+
+      <h3>Artifact Description</h3>
+      <p>
+        Travlr Getaways is a full-stack travel booking application built with the MEAN stack.
+        The original version was created as part of CS 465 Full Stack Development I and
+        included a public travel website, an Angular administrative interface, an Express API,
+        and a MongoDB database. I selected this artifact because it allowed me to demonstrate
+        growth across the full stack while improving a project that already contained frontend,
+        backend, database, and authentication features.
+      </p>
+
+      <h3>Justification for Inclusion</h3>
+      <p>
+        This artifact belongs in my ePortfolio because it demonstrates my ability to improve
+        a working application through professional software engineering practices. The original
+        project showed that I could build a full-stack application, but the enhancement shows
+        that I can evaluate existing code, identify weaknesses, and improve the architecture.
+        The changes I made strengthened authentication, protected administrative functions,
+        reduced duplicated frontend logic, and improved backend route handling.
+      </p>
+
+      <h3>Enhancement Details</h3>
+      <p>
+        I added Angular route guards to prevent unauthorized users from directly accessing
+        protected administrative routes. I also improved the login flow so users could be
+        redirected appropriately after authentication. On the frontend, I consolidated repeated
+        add and edit trip form behavior into reusable form logic, which made the code easier
+        to maintain and reduced the chance of inconsistent behavior across components.
+      </p>
+
+      <p>
+        On the backend, I added JWT authentication middleware to protect trip creation and
+        update routes. I also improved Express controller responses so the API returned clearer
+        HTTP status codes and JSON messages. These changes made the application more secure,
+        maintainable, and easier to understand.
+      </p>
+
+      <h3>Course Outcome Alignment</h3>
+      <p>
+        This enhancement supports the software engineering and design outcome by showing
+        my ability to use well-founded tools and techniques to improve a full-stack application.
+        It also supports the security outcome because I added route protection, JWT middleware,
+        and cleaner authentication behavior. The enhancement supports professional communication
+        because I documented the design decisions through the code review, screenshots, and
+        milestone narrative.
+      </p>
+
+      <h3>Reflection</h3>
+      <p>
+        This enhancement helped me understand the importance of separation of concerns in
+        full-stack development. Protecting a route in Angular improves the user experience, but
+        true security also requires backend protection. I learned that professional applications
+        need both frontend usability safeguards and backend enforcement. I also learned that
+        reducing repeated code improves maintainability and makes future development easier.
+      </p>
+    </section>
+
+    <section>
+      <h2>Key Files Enhanced</h2>
+
+      <div class="file-grid">
+        <article class="file-card">
+          <h3>Frontend Authentication and Route Protection</h3>
+          <ul>
+            <li><code>app_admin/src/app/services/authentication.ts</code></li>
+            <li><code>app_admin/src/app/services/auth-guard.ts</code></li>
+            <li><code>app_admin/src/app/login/login.ts</code></li>
+            <li><code>app_admin/src/app/navbar/navbar.ts</code></li>
+          </ul>
+        </article>
+
+        <article class="file-card">
+          <h3>Reusable Trip Form Logic</h3>
+          <ul>
+            <li><code>app_admin/src/app/services/trip-form.ts</code></li>
+            <li><code>app_admin/src/app/add-trip/add-trip.ts</code></li>
+            <li><code>app_admin/src/app/edit-trip/edit-trip.ts</code></li>
+            <li><code>app_admin/src/app/services/trip-data.ts</code></li>
+          </ul>
+        </article>
+
+        <article class="file-card">
+          <h3>Backend API and Security</h3>
+          <ul>
+            <li><code>app_api/middleware/auth.js</code></li>
+            <li><code>app_api/routes/index.js</code></li>
+            <li><code>app_api/controllers/trips.js</code></li>
+            <li><code>app_api/controllers/authentication.js</code></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Original and Enhanced Code Files</h2>
+      <p>
+        The links below can be used to review the original and enhanced code files related
+        to this milestone.
+      </p>
+
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <h3>Original Code</h3>
+          <ul>
+            <li><a href="https://github.com/Lewis-Josh/Travlr_Getaways/tree/module7">Original Software Design Files</a></li>
+          </ul>
+        </article>
+
+        <article class="comparison-card">
+          <h3>Enhanced Code</h3>
+          <ul>
+            <li><a href="https://github.com/Lewis-Josh/Travlr_Getaways/tree/milestone-two">Enhanced Software Design Files</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Screenshots</h2>
+      <p>
+        The screenshots here show the protected routes, login behavior, reusable form
+        logic, backend JWT middleware, and cleaned controller responses.
+      </p>
+
+      <div class="screenshot-grid">
+        <figure>
+          <img src="assets/images/adminendpoint_add-trip_routeguarded.jpg" alt="Angular route guard code screenshot">
+          <figcaption>Angular route guard protecting administrative routes.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/Resuable_trip_form_service.png" alt="Reusable trip form service screenshot">
+          <figcaption>Reusable trip form service reducing duplicated form logic.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/JWT_Middleware.png" alt="JWT middleware code screenshot">
+          <figcaption>JWT middleware protecting backend API endpoints.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Repository Links</h2>
+      <p>
+        The full Travlr Getaways source code is available in the project repository. The
+        software design and engineering enhancement was developed as part of the capstone
+        enhancement process.
+      </p>
+
+      <p>
+        <a
+          class="button-link"
+          href="https://github.com/Lewis-Josh/Travlr_Getaways"
+          target="_blank"
+          rel="noopener">
+          View Travlr Getaways Repository
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Joshua Lewis</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Databases | Joshua Lewis CS 499 ePortfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Databases</h1>
+    <p>Enhancement Three | Travlr Getaways MEAN Stack Application</p>
+    <p>MongoDB Query Filtering, Mongoose Validation, Indexing, and Angular Integration</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Self-Assessment</a>
+    <a href="code-review.html">Code Review</a>
+    <a href="software-design.html">Software Design</a>
+    <a href="algorithms.html">Algorithms</a>
+    <a href="databases.html">Databases</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Artifact Overview</h2>
+      <p>
+        The artifact selected for this enhancement is the Travlr Getaways MEAN stack
+        application, originally created in CS 465 Full Stack Development I. For this
+        milestone, I enhanced the database layer and backend API so the application could
+        retrieve filtered trip results from MongoDB instead of always returning the full
+        trip collection.
+      </p>
+
+      <p>
+        This enhancement strengthened the application by adding query-parameterized
+        endpoints, Mongoose schema validation, database indexes, and Angular integration
+        for database filtered recommendation results.
+      </p>
+    </section>
+
+    <section>
+      <h2>Enhancement Summary</h2>
+
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <h3>Before Enhancement</h3>
+          <ul>
+            <li>The backend returned the full trip collection for most trip listing requests.</li>
+            <li>Filtering was primarily handled after data was already retrieved.</li>
+            <li>The database schema had limited validation rules.</li>
+            <li>Database indexes were not fully aligned with common search patterns.</li>
+            <li>The frontend did not send search criteria as API query parameters.</li>
+          </ul>
+        </article>
+
+        <article class="comparison-card">
+          <h3>After Enhancement</h3>
+          <ul>
+            <li>The API supports query parameters for keyword, price, length, date, and sorting.</li>
+            <li>MongoDB filters the dataset before the Angular recommendation service ranks results.</li>
+            <li>Mongoose schema validation helps prevent malformed trip records.</li>
+            <li>Indexes support more scalable lookup and sorting patterns.</li>
+            <li>The Angular service sends search criteria to the backend using HTTP parameters.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Narrative</h2>
+
+      <h3>Artifact Description</h3>
+      <p>
+        Travlr Getaways is a MEAN stack travel application that uses MongoDB to store
+        trip data, Express and Node.js to provide API routes, and Angular to manage the
+        administrative frontend. The original version successfully stored and retrieved
+        trip information, but the database layer could be improved to better support
+        filtering, validation, indexing, and scalable data retrieval.
+      </p>
+
+      <h3>Justification for Inclusion</h3>
+      <p>
+        I selected this artifact for the database category because it allowed me to improve
+        how a full-stack application stores, protects, retrieves, and delivers data. The
+        original application demonstrated basic database connectivity, but the enhancement
+        shows stronger database design and backend integration. By moving filtering logic
+        closer to the database, the application became more practical, scalable, and aligned
+        with real world full-stack development practices.
+      </p>
+
+      <h3>Enhancement Details</h3>
+      <p>
+        I updated the Mongoose trip schema to include stronger validation rules for required
+        fields, trip codes, names, resorts, prices, trip lengths, images, and descriptions.
+        I also added timestamps and indexes to support common lookup and sorting patterns.
+        The trip code field was normalized to uppercase and configured as unique so that
+        duplicate trip codes could be prevented.
+      </p>
+
+      <p>
+        I created a query builder utility that converts API query parameters into MongoDB
+        filter and sort objects. This utility safely handles keyword searching, resort matching,
+        maximum price, minimum and maximum trip length, start date filtering, and whitelisted
+        sort options. I also added regex escaping and parsing helpers so the backend could
+        handle user-provided criteria more defensively.
+      </p>
+
+      <p>
+        I updated the Express trip controller so the trip list endpoint uses the query builder
+        before calling MongoDB. Instead of always returning every trip record, the controller
+        now applies filters and sorting through <code>Trip.find()</code> and <code>.sort()</code>.
+        On the Angular side, I updated the trip data service to send search criteria as
+        HTTP query parameters. The trip listing component then uses the database-filtered
+        results as input for the recommendation service from the algorithms enhancement.
+      </p>
+
+      <h3>Course Outcome Alignment</h3>
+      <p>
+        This enhancement supports the database and software engineering outcomes because
+        it uses MongoDB, Mongoose, Express, Angular, TypeScript, and HTTP query parameters
+        to deliver a more useful full-stack solution. It also supports the security outcome
+        because the schema validation, safer input handling, normalized trip codes, and
+        protected backend logic reduce the risk of malformed data entering the system.
+      </p>
+
+      <h3>Reflection</h3>
+      <p>
+        This enhancement helped me understand that database design affects the entire
+        application. A frontend can only perform well if the backend and database provide
+        clean, relevant, and validated data. One challenge was that the existing trip data
+        stored price and length as strings, so I had to design query logic that could safely
+        parse numeric values while preserving compatibility with the original data structure.
+        This helped me think more carefully about data quality, validation, and the long-term
+        consequences of schema design decisions.
+      </p>
+    </section>
+
+    <section>
+      <h2>Database Query Features</h2>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Implementation</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Keyword Search</td>
+            <td>Case-insensitive MongoDB regex filter</td>
+            <td>Searches trip code, name, resort, and description fields.</td>
+          </tr>
+          <tr>
+            <td>Price Filtering</td>
+            <td>Numeric parsing expression for <code>perPerson</code></td>
+            <td>Returns trips within the user’s maximum preferred price.</td>
+          </tr>
+          <tr>
+            <td>Length Filtering</td>
+            <td>Numeric parsing expression for <code>length</code></td>
+            <td>Filters trips by minimum and maximum trip duration.</td>
+          </tr>
+          <tr>
+            <td>Start Date Filtering</td>
+            <td>MongoDB date comparison using <code>$gte</code></td>
+            <td>Returns trips starting on or after the selected date.</td>
+          </tr>
+          <tr>
+            <td>Sorting</td>
+            <td>Whitelisted sort options</td>
+            <td>Prevents unsupported sort values and keeps API behavior predictable.</td>
+          </tr>
+          <tr>
+            <td>Schema Validation</td>
+            <td>Mongoose required fields, validators, and field limits</td>
+            <td>Prevents incomplete or malformed trip records from being saved.</td>
+          </tr>
+          <tr>
+            <td>Indexes</td>
+            <td>Single-field and compound indexes</td>
+            <td>Supports faster lookup and more scalable query behavior.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Key Files Enhanced</h2>
+
+      <div class="file-grid">
+        <article class="file-card">
+          <h3>Database Model</h3>
+          <ul>
+            <li><code>app_api/models/travlr.js</code></li>
+          </ul>
+        </article>
+
+        <article class="file-card">
+          <h3>Query Builder Utility</h3>
+          <ul>
+            <li><code>app_api/utils/trip-query-builder.js</code></li>
+          </ul>
+        </article>
+
+        <article class="file-card">
+          <h3>Backend Controller</h3>
+          <ul>
+            <li><code>app_api/controllers/trips.js</code></li>
+          </ul>
+        </article>
+
+        <article class="file-card">
+          <h3>Angular Data Service</h3>
+          <ul>
+            <li><code>app_admin/src/app/services/trip-data.ts</code></li>
+          </ul>
+        </article>
+
+        <article class="file-card">
+          <h3>Angular Trip Listing</h3>
+          <ul>
+            <li><code>app_admin/src/app/trip-listing/trip-listing.ts</code></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Original and Enhanced Code Files</h2>
+      <p>
+        The links below can be used to review the original and enhanced code files related
+        to this milestone.
+      </p>
+
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <h3>Original Code</h3>
+          <ul>
+            <li><a href="https://github.com/Lewis-Josh/Travlr_Getaways/tree/module7">Original Database Files</a></li>
+          </ul>
+        </article>
+
+        <article class="comparison-card">
+          <h3>Enhanced Code</h3>
+          <ul>
+            <li><a href="https://github.com/Lewis-Josh/Travlr_Getaways/tree/milestone-four">Enhanced Database Files</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Screenshots</h2>
+      <p>
+        Add screenshots here that show the database-filtered API results, Mongoose schema
+        validation, query builder utility, updated trip controller, Angular query parameter
+        service, and database-filtered recommendation results.
+      </p>
+
+      <div class="screenshot-grid">
+        <figure>
+          <img src="assets/images/api-trips.jpg" alt="API returning all trips screenshot">
+          <figcaption>Original or baseline API response showing available trip data.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/api-trips-filtered.jpg" alt="Keyword-filtered API result screenshot">
+          <figcaption>API response filtered by keyword query parameter.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/api-trips-filtered-combined.jpg" alt="Combined database filter API result screenshot">
+          <figcaption>API response using combined filtering criteria.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/MongooseSchemaValidation.jpg" alt="Mongoose schema validation and index screenshot">
+          <figcaption>Mongoose schema validation and database indexes.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/QueryBuilderHelper.jpg" alt="Trip query builder utility screenshot">
+          <figcaption>Query builder utility converting request parameters into MongoDB filters.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/angular-filtered-results.png" alt="Angular database-filtered recommendation results screenshot">
+          <figcaption>Angular recommendation results using database-filtered trip data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Repository Links</h2>
+      <p>
+        The full Travlr Getaways source code is available in the project repository. The
+        database enhancement was developed as part of the capstone enhancement process.
+      </p>
+
+      <p>
+        <a
+          class="button-link"
+          href="https://github.com/Lewis-Josh/Travlr_Getaways"
+          target="_blank"
+          rel="noopener">
+          View Travlr Getaways Repository
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Joshua Lewis</p>
+  </footer>
+</body>
+</html>

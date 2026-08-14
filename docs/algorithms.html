@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithms and Data Structures | Joshua Lewis CS 499 ePortfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Algorithms and Data Structures</h1>
+    <p>Enhancement Two | Travlr Getaways MEAN Stack Application</p>
+    <p>Trip Recommendation, Filtering, Scoring, Ranking, and Sorting</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Self-Assessment</a>
+    <a href="code-review.html">Code Review</a>
+    <a href="software-design.html">Software Design</a>
+    <a href="algorithms.html">Algorithms</a>
+    <a href="databases.html">Databases</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Artifact Overview</h2>
+      <p>
+        The artifact selected for this enhancement is the Travlr Getaways MEAN stack
+        application, originally created in CS 465 Full Stack Development I. For this
+        milestone, I enhanced the Angular administrative interface by adding a trip
+        recommendation feature that applies algorithmic logic to the available trip data.
+      </p>
+
+      <p>
+        The enhancement allows users to enter search and preference criteria, including
+        keyword, maximum price, minimum trip length, maximum trip length, preferred start
+        date, and sort preference. The application then filters, scores, ranks, and sorts
+        matching trips.
+      </p>
+    </section>
+
+    <section>
+      <h2>Enhancement Summary</h2>
+
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <h3>Before Enhancement</h3>
+          <ul>
+            <li>The admin interface displayed trips without a recommendation feature.</li>
+            <li>Users had limited ability to compare trips by preference.</li>
+            <li>No weighted scoring model existed for ranking trip results.</li>
+            <li>Trip filtering and sorting logic was not organized into a reusable service.</li>
+            <li>The application did not demonstrate algorithmic trade-off analysis.</li>
+          </ul>
+        </article>
+
+        <article class="comparison-card">
+          <h3>After Enhancement</h3>
+          <ul>
+            <li>A recommendation form allows users to enter trip preferences.</li>
+            <li>A recommendation service evaluates each trip against the criteria.</li>
+            <li>Weighted scoring ranks trips by best match.</li>
+            <li>Results can be sorted by best match, price, start date, or name.</li>
+            <li>The algorithm demonstrates filtering, scoring, ranking, and sorting.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Narrative</h2>
+
+      <h3>Artifact Description</h3>
+      <p>
+        Travlr Getaways is a full-stack travel application built with MongoDB, Express,
+        Angular, and Node.js. The original application managed trip data and displayed
+        available travel packages, but it did not include a recommendation system or
+        advanced algorithmic logic for helping users evaluate trips based on selected
+        preferences.
+      </p>
+
+      <h3>Justification for Inclusion</h3>
+      <p>
+        I selected this artifact for the algorithms and data structures category because
+        the existing trip listing feature provided a strong foundation for adding more
+        complex logic. Travel data naturally supports comparison, filtering, scoring, and
+        sorting. By enhancing the trip listing with a recommendation feature, I was able to
+        demonstrate how algorithmic principles can turn a basic list of records into a more
+        useful decision support feature.
+      </p>
+
+      <h3>Enhancement Details</h3>
+      <p>
+        I created a TypeScript model for trip recommendation data, including search
+        criteria, sort options, recommendation results, parsed values, scores, and match
+        reasons. I also created a dedicated recommendation service that evaluates the list
+        of trips against the user’s selected criteria.
+      </p>
+
+      <p>
+        The algorithm parses and normalizes values such as price, trip length, and start
+        date. It then evaluates each trip using weighted scoring. Trips can receive points
+        for keyword matches, price matches, length matches, start date matches, and
+        description matches. The service filters out trips that do not meet the active
+        criteria and sorts the remaining recommendations based on the selected sort option.
+      </p>
+
+      <h3>Algorithmic Complexity</h3>
+      <p>
+        The recommendation algorithm first traverses the available trip array to build a
+        recommendation result for each trip. This produces a linear processing step of
+        O(n), where n is the number of trips being evaluated. The matched recommendations
+        are then sorted, producing a sorting cost of O(m log m), where m is the number of
+        matching recommendations. The total complexity is O(n + m log m).
+      </p>
+
+      <p>
+        This design was appropriate for the academic dataset and allowed the scoring logic
+        to remain visible in the Angular application. However, I also considered the tradeoff
+        between client side scoring and server side processing. Client side scoring works well
+        for small or moderate datasets, while database side filtering or aggregation becomes
+        more appropriate as the amount of data grows.
+      </p>
+
+      <h3>Course Outcome Alignment</h3>
+      <p>
+        This enhancement strongly supports the algorithms and data structures outcome
+        because it required me to design and evaluate a computing solution using filtering,
+        scoring, sorting, typed interfaces, arrays, and tradeoff analysis. It also supports
+        the communication outcome because I documented the algorithm, explained its
+        complexity, and connected the design choices to the needs of the application.
+      </p>
+
+      <h3>Reflection</h3>
+      <p>
+        This enhancement helped me better understand how algorithmic thinking can improve
+        the usability of an application. A basic list of trips provides information, but a
+        scored and ranked recommendation list helps users make decisions. I also learned
+        the value of separating algorithmic logic into a dedicated service so it can be tested,
+        maintained, and extended without overloading the component code.
+      </p>
+    </section>
+
+    <section>
+      <h2>Recommendation Scoring Model</h2>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Weight</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Keyword Match</td>
+            <td>40</td>
+            <td>Prioritizes trips where the name, code, or resort matches the search keyword.</td>
+          </tr>
+          <tr>
+            <td>Price Match</td>
+            <td>25</td>
+            <td>Rewards trips that fall within the user’s preferred maximum price.</td>
+          </tr>
+          <tr>
+            <td>Length Match</td>
+            <td>20</td>
+            <td>Rewards trips that match the preferred trip length range.</td>
+          </tr>
+          <tr>
+            <td>Start Date Match</td>
+            <td>10</td>
+            <td>Rewards trips that begin on or after the preferred start date.</td>
+          </tr>
+          <tr>
+            <td>Description Match</td>
+            <td>5</td>
+            <td>Provides a smaller bonus when the trip description matches the keyword.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Key Files Enhanced</h2>
+
+      <div class="file-grid">
+        <article class="file-card">
+          <h3>Recommendation Models</h3>
+          <ul>
+            <li><code>app_admin/src/app/models/trip-recommendation.ts</code></li>
+          </ul>
+        </article>
+
+        <article class="file-card">
+          <h3>Recommendation Service</h3>
+          <ul>
+            <li><code>app_admin/src/app/services/trip-recommendation.ts</code></li>
+          </ul>
+        </article>
+
+        <article class="file-card">
+          <h3>Trip Listing Interface</h3>
+          <ul>
+            <li><code>app_admin/src/app/trip-listing/trip-listing.ts</code></li>
+            <li><code>app_admin/src/app/trip-listing/trip-listing.html</code></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Original and Enhanced Code Files</h2>
+      <p>
+        The links below can be used to review the original and enhanced code files related
+        to this milestone.
+      </p>
+
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <h3>Original Code</h3>
+          <ul>
+            <li><a href="https://github.com/Lewis-Josh/Travlr_Getaways/tree/module7">Original Algorithms Files</a></li>
+          </ul>
+        </article>
+
+        <article class="comparison-card">
+          <h3>Enhanced Code</h3>
+          <ul>
+            <li><a href="https://github.com/Lewis-Josh/Travlr_Getaways/tree/milestone-three">Enhanced Algorithms Files</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Screenshots</h2>
+      <p>
+        The screenshots here show the recommendation form, ranked recommendation
+        results, TypeScript recommendation model, recommendation service, and trip listing
+        component integration.
+      </p>
+
+      <div class="screenshot-grid">
+        <figure>
+          <img src="assets/images/admin-filtered.jpg" alt="Trip recommendation form screenshot">
+          <figcaption>Trip recommendation form with user selected search criteria.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/Ranked-Results.png" alt="Ranked trip recommendation results screenshot">
+          <figcaption>Ranked recommendation results displaying scores and match reasons.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/trip-recommendation-service.png" alt="Trip recommendation service code screenshot">
+          <figcaption>Recommendation service containing filtering, scoring, and sorting logic.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Repository Links</h2>
+      <p>
+        The full Travlr Getaways source code is available in the project repository. The
+        algorithms and data structures enhancement was developed as part of the capstone
+        enhancement process.
+      </p>
+
+      <p>
+        <a
+          class="button-link"
+          href="https://github.com/Lewis-Josh/Travlr_Getaways"
+          target="_blank"
+          rel="noopener">
+          View Travlr Getaways Repository
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Joshua Lewis</p>
+  </footer>
+</body>
+</html>
